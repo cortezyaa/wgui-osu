@@ -1,0 +1,5 @@
+--@name osu/u/enums
+
+OSUSTATE = {}
+OSUSTATE.NONE = -1
+OSUSTATE.STARTMENU = 0
