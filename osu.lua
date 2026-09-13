@@ -25,9 +25,7 @@ end
 --@includedir ./wgui/
 --@includedir ./states/
 
-
-osu = {}
-
+osu = osu or {}
 
 function initialize()
     require( "./wgui/wgui.lua" )
@@ -55,7 +53,7 @@ function initialize()
     osu.sound.oldfft = {}
     osu.sound.fft = {}
 
-    -- Элементы
+    -- Элементы (база)
     osu.e.renderSpace = wgui.createRenderSpace( RENDERSPACE.SCREEN )
     osu.e.renderSpace:setScreen( chip():getLinkedComponents()[ 1 ] )
 

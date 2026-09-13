@@ -14,7 +14,7 @@ state.func = function()
 
     local osubutton = wgui.create( "buttonCircle", base )
     osubutton:setSize( 512, 512 )
-    osubutton.material = render.createCachedMaterial( "https://dl.dropbox.com/scl/fi/9jtdrv7hx91s34a07s516/osulogo.png?rlkey=mgzap3896i9lcq1cy8j5h4j4h&st=2x9asoks", render.acb )
+    osubutton.material = render.createCachedMaterial( "https://raw.githubusercontent.com/cortezyaa/wgui-osu/refs/heads/main/assets/skin.png", render.acb )
 
     osubutton.paint = function( self )
         if osu.sound.bass and isValid( osu.sound.bass ) then
@@ -47,8 +47,10 @@ state.func = function()
             )
         end
         
-        render.setMaterial( self.material )
-        render.drawTexturedRect( self.data.positionGlobal.x, self.data.positionGlobal.y, self.data.sizeGlobal.w, self.data.sizeGlobal.h )
+
+        osu.renderSkinPart( self.material, "logo", self.data.positionGlobal.x, self.data.positionGlobal.y, self.data.sizeGlobal.w, self.data.sizeGlobal.h )
+        -- render.setMaterial( self.material )
+        -- render.drawTexturedRect( self.data.positionGlobal.x, self.data.positionGlobal.y, self.data.sizeGlobal.w, self.data.sizeGlobal.h )
 
         osubutton:setPos( 256 + osu.e.background.offsetX / 2 - bounce * 20, 256 + osu.e.background.offsetY / 2 - bounce * 20 )
         osubutton:setSize( 512 + bounce * 40, 512 + bounce * 40 )
