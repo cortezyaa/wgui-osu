@@ -1,1 +1,0 @@
---@name osu/u/http

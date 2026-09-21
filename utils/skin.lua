@@ -49,17 +49,10 @@ local skinUVmap = {
     loading = { 7 * 0.125, 0.875, 8 * 0.125, 1 },
 }
 
--- постоянно вызывать, или возвращать функцию?
+local render_drawTexturedRectUV = render.drawTexturedRectUV
 
-local rfunc = {}
-
-for key, value in pairs( skinUVmap ) do
-    rfunc[ key ] = function( x, y, w, h )
-        return render.drawTexturedRectUV( x, y, w, h, value[ 1 ], value[ 2 ], value[ 3 ], value[ 4 ] )
-    end
-end
-
-osu.renderSkinPart = function( material, part, x, y, w, h )
-    render.setMaterial( material )
-    rfunc[ part ]( x, y, w, h )
+local uvmap
+osu.renderSkinPart = function( part, x, y, w, h )
+    uvmap = skinUVmap[ part ]
+    render_drawTexturedRectUV( x, y, w, h, uvmap[ 1 ], uvmap[ 2 ], uvmap[ 3 ], uvmap[ 4 ] )
 end

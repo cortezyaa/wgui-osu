@@ -3,7 +3,10 @@
 local state = {}
 state.id = OSUSTATE.STARTMENU
 
-state.func = function()
+
+return state
+    
+    --[[
     local testmat = render.createCachedMaterial( "https://dl.dropbox.com/scl/fi/mmouwtwyk1kojrkrbca71/BG.jpg?rlkey=swah26zw9gv6fd4uuu1ehk1if&st=u2ewbbs3", render.acb )
 
     osu.e.background:setValue( testmat )
@@ -72,6 +75,4 @@ state.func = function()
     )
 
     timer.simple( 3, function() osu.e.overlay.loading.active = false end )
-end
-
-return state
+    ]]
